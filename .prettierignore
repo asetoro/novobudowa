@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+package-lock.json
+site-data.json
+site-inspect.txt
+public/media
+public/models
+public/draco
+*.min.js
+*.min.css
