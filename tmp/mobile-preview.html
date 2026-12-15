@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>mobile preview</title>
+    <style>
+      body {
+        margin: 0;
+        background: #333;
+        font-family: sans-serif;
+      }
+      .frames {
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+        align-items: flex-start;
+      }
+      figure {
+        margin: 0;
+        text-align: center;
+        color: #fff;
+        font-size: 12px;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frames">
+      <figure>
+        <iframe src="http://localhost:3000/fa" width="390" height="844"></iframe>
+        <figcaption>FA · 390px</figcaption>
+      </figure>
+      <figure>
+        <iframe src="http://localhost:3000/" width="390" height="844"></iframe>
+        <figcaption>EN · 390px</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

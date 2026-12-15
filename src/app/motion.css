@@ -1,0 +1,445 @@
+/* ============================================================
+   MOTION LAYER
+   Scroll choreography, opening curtain and micro-interactions
+   inspired by novobudowa.pl. Loaded after the static prototype
+   styles so it can re-enable the pinned sequences.
+   ============================================================ */
+
+html.nb-intro-active,
+html.nb-intro-active body {
+  overflow: hidden !important;
+}
+
+/* ------------------------------ Opening curtain */
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  overflow: hidden;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.intro-loader__stripes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.intro-loader__stripe {
+  position: relative;
+  width: calc(25% + 1px);
+  height: 100%;
+  margin-left: -1px;
+  background: #050505;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.intro-loader__mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-loader__mark-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.18em;
+}
+
+.intro-loader__mark-inner {
+  display: block;
+  font-size: clamp(62px, 12vw, 190px);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+  will-change: transform;
+}
+
+.intro-loader__line {
+  width: min(300px, 52vw);
+  height: 4px;
+  border-radius: 999px;
+  background: var(--gradient-line);
+  transform-origin: left center;
+}
+
+.intro-loader__sub {
+  font-size: 9px;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.intro-loader__meta {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: 28px;
+  left: var(--pad-x);
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+html[dir="rtl"] .intro-loader__line {
+  transform-origin: right center;
+}
+
+/* ------------------------------ Header / logo compression */
+
+.site-header .brand__logo {
+  transition:
+    height 0.45s var(--ease),
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.site-header.is-compact .brand__logo {
+  height: 19px;
+  opacity: 0.9;
+  transform: translateY(1px);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--gradient-line);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.65s var(--ease);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .site-header::after {
+  transform-origin: right center;
+}
+
+.site-header.is-compact::after {
+  transform: scaleX(1);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
+}
+
+/* ------------------------------ Text & media reveal helpers */
+
+.motion-line,
+.motion-word {
+  will-change: transform, opacity, clip-path;
+}
+
+.motion-media {
+  will-change: transform, clip-path;
+}
+
+/* ------------------------------ Hero pinning / depth */
+
+.hero__band {
+  will-change: transform;
+}
+
+.hero__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02),
+    rgba(0, 0, 0, 0.14)
+  );
+  opacity: 0.55;
+}
+
+/* ------------------------------ About sticky side */
+
+@media (min-width: 980px) {
+  .about,
+  .architect {
+    overflow: clip;
+  }
+
+  .about__side {
+    position: sticky;
+    top: calc(var(--header-h) + 34px);
+    align-self: start;
+  }
+
+  .about__media {
+    overflow: hidden;
+  }
+}
+
+/* ------------------------------ Solutions */
+
+.solutions__active img {
+  transition: filter 0.4s var(--ease);
+}
+
+.sol {
+  will-change: transform, opacity;
+}
+
+.sol__body p,
+.sol__body a {
+  will-change: transform, opacity;
+}
+
+/* ------------------------------ Architect */
+
+@media (min-width: 980px) {
+  .architect__grid {
+    align-items: start;
+  }
+
+  .architect__art {
+    position: sticky;
+    top: calc(var(--header-h) + 54px);
+  }
+}
+
+.architect__ruler {
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .architect__ruler {
+  transform-origin: right center;
+}
+
+.architect__corner {
+  will-change: transform, opacity;
+}
+
+/* ------------------------------ Process */
+
+@media (min-width: 980px) {
+  .process__pin {
+    height: 380vh;
+  }
+
+  .process__pin .process__visual {
+    position: sticky;
+    top: 14vh;
+  }
+}
+
+.stage__title,
+.stage__text {
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.45s var(--ease);
+}
+
+.stage__title {
+  transform: translateX(-8px);
+}
+
+.stage__text {
+  opacity: 0.55;
+  transform: translateX(-5px);
+}
+
+.stage.is-active .stage__title,
+.stage.is-active .stage__text,
+.stage:hover .stage__title,
+.stage:hover .stage__text {
+  transform: translateX(0);
+}
+
+.stage.is-active .stage__text,
+.stage:hover .stage__text {
+  opacity: 1;
+}
+
+html[dir="rtl"] .stage__title,
+html[dir="rtl"] .stage__text {
+  transform: translateX(8px);
+}
+
+/* ------------------------------ Realizations */
+
+@media (min-width: 980px) {
+  .realizations-pin {
+    height: calc(100svh + 90vw);
+  }
+
+  .realizations-pin .realizations {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+}
+
+.realizations__track {
+  will-change: scroll-position;
+}
+
+.project-card {
+  will-change: transform, opacity;
+}
+
+.project-card__media {
+  isolation: isolate;
+}
+
+/* ------------------------------ Management */
+
+@media (min-width: 980px) {
+  .management {
+    min-height: 170vh;
+    overflow: clip;
+    align-items: start;
+  }
+
+  .management__content {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    justify-content: center;
+  }
+
+  .management__media {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100svh;
+  }
+}
+
+/* ------------------------------ Testimonials deck */
+
+.testimonials__stack {
+  position: relative;
+}
+
+.testimonial {
+  will-change: transform, opacity;
+}
+
+.testimonials-pin {
+  height: auto;
+}
+
+.testimonials-pin .testimonials__viewport {
+  position: relative;
+  top: auto;
+}
+
+.testimonials__stack {
+  position: relative;
+  min-height: 480px;
+}
+
+.testimonial {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(26px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease),
+    visibility 0.5s;
+}
+
+.testimonial.is-active {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (min-width: 980px) {
+  .testimonials__stack {
+    min-height: 540px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial {
+    transform: none !important;
+  }
+
+  .testimonial:not(.is-active) {
+    display: none;
+  }
+}
+
+/* ------------------------------ Footer */
+
+.ft__gradient {
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .ft__gradient {
+  transform-origin: right center;
+}
+
+.ft__col,
+.ft__services li,
+.ft__cta,
+.ft__legal {
+  will-change: transform, opacity;
+}
+
+/* ------------------------------ Menu choreography */
+
+.menu-panel__link > span:not(.menu-panel__index) {
+  will-change: transform, opacity;
+}
+
+.menu-panel__preview img {
+  will-change: transform;
+}
+
+/* ------------------------------ Cursor media state */
+
+.cursor-dot.is-media {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background: rgba(241, 189, 158, 0.14);
+  border: 1px solid rgba(241, 189, 158, 0.85);
+}
+
+/* ------------------------------ Graceful fallback */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader {
+    display: none !important;
+  }
+
+  .hero__title-line,
+  .hero__band,
+  .hero__copy,
+  .hero__left > *,
+  .value,
+  .stage__title,
+  .stage__text {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

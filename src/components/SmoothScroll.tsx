@@ -26,6 +26,7 @@ export default function SmoothScroll() {
       wheelMultiplier: 1,
     });
     lenisRef.current = lenis;
+    window.__nbLenis = lenis;
 
     const raf = (time: number) => {
       lenis.raf(time * 1000);
@@ -45,6 +46,7 @@ export default function SmoothScroll() {
       else lenis.start();
     };
     window.addEventListener("nb:menu", onMenu);
+    window.addEventListener("nb:overlay", onMenu);
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
@@ -52,11 +54,13 @@ export default function SmoothScroll() {
 
     return () => {
       window.removeEventListener("nb:menu", onMenu);
+      window.removeEventListener("nb:overlay", onMenu);
       window.removeEventListener("load", refresh);
       ScrollTrigger.removeEventListener("refresh", syncLenisSize);
       gsap.ticker.remove(raf);
       lenis.destroy();
       lenisRef.current = null;
+      window.__nbLenis = undefined;
     };
   }, []);
 

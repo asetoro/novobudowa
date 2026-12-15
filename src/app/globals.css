@@ -505,14 +505,14 @@ html[data-theme="light"] .theme-toggle__moon {
 
 .menu-panel__arrow {
   width: 26px;
-  margin-left: auto;
+  margin-inline-start: auto;
   opacity: 0.55;
   transition: transform 0.45s var(--ease);
 }
 
 .menu-panel__link:hover {
   color: var(--peach);
-  padding-left: 10px;
+  padding-inline-start: 10px;
 }
 
 .menu-panel__link:hover .menu-panel__arrow {
@@ -1064,7 +1064,7 @@ html[data-theme="light"] .theme-toggle__moon {
   gap: 16px;
   width: 100%;
   padding: clamp(14px, 1.7vw, 22px) 0;
-  text-align: left;
+  text-align: start;
 }
 
 .sol__num {
@@ -1103,6 +1103,10 @@ html[data-theme="light"] .theme-toggle__moon {
   transform: translateX(6px);
 }
 
+html[dir="rtl"] .sol__trigger:hover .sol__name {
+  transform: translateX(-6px);
+}
+
 .sol.is-active .sol__plus {
   transform: rotate(45deg);
 }
@@ -1120,6 +1124,8 @@ html[data-theme="light"] .theme-toggle__moon {
 .sol__body-inner {
   max-width: 660px;
   padding: 0 0 26px 68px;
+  padding-inline-start: 68px;
+  padding-inline-end: 0;
 }
 
 .sol__description {
@@ -1327,7 +1333,7 @@ html[data-theme="light"] .theme-toggle__moon {
 
 .process__mode-label {
   font-size: 14px;
-  opacity: 0.4;
+  opacity: 0.62;
   transition: opacity 0.3s;
 }
 
@@ -3286,4 +3292,9 @@ html[data-theme="light"] .footer__socials img {
   .testimonials__dots {
     display: none;
   }
+}
+
+/* Chevron pointing left (rotate applied through a class so RTL rules can compose) */
+.chevron--left {
+  transform: rotate(180deg);
 }

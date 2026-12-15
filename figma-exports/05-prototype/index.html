@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>05 · Prototype — EN / FA</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101014; color: #e8e6e1; font: 14px/1.5 "Inter", system-ui, sans-serif; padding: 32px; }
+  header { max-width: 1600px; margin: 0 auto 24px; }
+  h1 { font-size: 20px; font-weight: 600; letter-spacing: .01em; margin: 0 0 4px; }
+  p.meta { margin: 0; color: #8c8a85; font-size: 13px; }
+  nav { margin-top: 16px; display: flex; gap: 8px; }
+  nav a { color: #e8e6e1; text-decoration: none; border: 1px solid #2e2e34; padding: 6px 12px; border-radius: 999px; font-size: 12px; }
+  nav a:hover { background: #1c1c21; }
+  h2 { max-width: 1600px; margin: 40px auto 16px; font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: #8c8a85; font-weight: 500; }
+  .grid { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  figure { margin: 0; background: #17171b; border: 1px solid #26262c; border-radius: 10px; overflow: hidden; }
+  figure a { display: block; }
+  .thumb { display: block; width: 100%; height: 320px; object-fit: cover; object-position: top; background: #0b0b0e; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 12px; font-size: 12px; }
+  figcaption b { font-weight: 500; }
+  figcaption span { color: #7b7975; font-variant-numeric: tabular-nums; }
+  .fa .thumb { direction: rtl; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NOVOBUDOWA — 05 · Prototype</h1>
+  <p class="meta">52 pages · desktop 1440 · PNG @1x · English LTR + Persian RTL</p>
+  <nav><a href="#en">English</a><a href="#fa">فارسی</a></nav>
+</header>
+<main id="en"></main>
+<main id="fa" dir="rtl"></main>
+<script>
+const EN = [
+  ["Home",1440,8480],["Services",1440,3866],["Services Index",1440,2650],["Architecture",1440,2780],
+  ["Villa",1440,2780],["Facade",1440,2780],["Interior",1440,2780],["Renovation",1440,2530],
+  ["Permit Build",1440,2660],["About",1440,4280],["Projects",1440,10380],["Our Work",1440,3310],
+  ["Project",1440,3860],["Project Karimi",1440,2740],["Project Dasi",1440,2740],["Project Mahmoudi",1440,2740],
+  ["Project Hartouni",1440,2740],["Tools",1440,3148],["Credentials",1440,3840],["Journal",1440,2450],
+  ["Article Pricing",1440,2850],["Article Technology",1440,2650],["Article Feng Shui",1440,2650],["FAQ",1440,3104],
+  ["Contact",1440,9030],["Privacy",1440,2680]
+];
+const FA = [
+  ["Home",1440,8480],["Services",1440,3866],["Services Index",1440,2650],["Architecture",1440,2780],
+  ["Villa",1440,2780],["Facade",1440,2780],["Interior",1440,2780],["Renovation",1440,2530],
+  ["Permit Build",1440,2660],["About",1440,4280],["Projects",1440,10380],["Our Work",1440,3310],
+  ["Project",1440,3860],["Project Karimi",1440,2740],["Project Dasi",1440,2740],["Project Mahmoudi",1440,2740],
+  ["Project Hartouni",1440,2740],["Tools",1440,3148],["Credentials",1440,3840],["Journal",1440,2450],
+  ["Article Pricing",1440,2850],["Article Technology",1440,2650],["Article Feng Shui",1440,2650],["FAQ",1440,3104],
+  ["Contact",1440,9030],["Privacy",1440,2680]
+];
+function section(el, label, lang, pages) {
+  const h = document.createElement("h2");
+  h.id = lang.toLowerCase();
+  h.textContent = label;
+  el.appendChild(h);
+  const grid = document.createElement("div");
+  grid.className = "grid " + lang.toLowerCase();
+  for (const [name,w,h2] of pages) {
+    const file = `${lang}/${lang}-${name.replace(/ /g,"-")}.png`;
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<a href="${file}" target="_blank"><img class="thumb" loading="lazy" src="${file}" alt="${lang} ${name}"><\/a>
+      <figcaption><b>${name}</b><span>${w}×${h2} · ${lang}</span></figcaption>`;
+    grid.appendChild(fig);
+  }
+  el.appendChild(grid);
+}
+section(document.getElementById("en"), "English · LTR · 26 pages", "EN", EN);
+section(document.getElementById("fa"), "فارسی · RTL · ۲۶ صفحه", "FA", FA);
+</script>
+</body>
+</html>

@@ -93,3 +93,13 @@ route transitions remain safe with React's DOM ownership.
 - Scripts in `scripts/` document how the content/assets were extracted.
 
 Designed & developed as a study of the original layout.
+
+## SEO
+
+- Per-route titles, descriptions, canonical URLs and `en` / `fa` / `x-default` hreflang pairs for both locales.
+- Open Graph and Twitter cards with a 1200×630 branded `public/media/ista/og-cover.jpg`.
+- `sitemap.xml`, `robots.txt` and `manifest.webmanifest` generated as static metadata routes.
+- JSON-LD for the organization, website, breadcrumbs, services, projects, journal articles, FAQ, contact page and collection pages.
+- One H1 per page, descriptive image alt text, semantic header/main/footer landmarks.
+- Set `NEXT_PUBLIC_SITE_URL` in production (see `.env.example`); search-console verification tokens are optional.
+- `npm run build:pages` copies the static export from `.next-export` to `out/`, including the SEO files.

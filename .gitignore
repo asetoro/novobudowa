@@ -6,3 +6,4 @@ out
 site-data.json
 site-inspect.txt
 *.tsbuildinfo
+.next-export
