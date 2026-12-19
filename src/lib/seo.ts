@@ -1,48 +1,19 @@
 import type { Metadata } from "next";
+import {
+  OG_IMAGE,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  localizePath,
+  publicUrl,
+  type SeoLocale,
+} from "./site";
 
-export type SeoLocale = "en" | "fa";
+export * from "./site";
 
 type LocalizedText = Record<SeoLocale, string>;
-
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://istamehrazan.ir"
-).replace(/\/+$/, "");
-
-export const SITE_NAME: LocalizedText = {
-  en: "ISTA Mehrazan Mandegar",
-  fa: "ایستا مهرازان ماندگار",
-};
-
-export const OG_IMAGE = "/media/ista/og-cover.jpg";
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
-
-export const cleanTitle = (value: string) =>
-  value.split("\n")[0].replace(/[,\s]+$/, "");
-
-export const absoluteUrl = (path = "/") => {
-  if (/^https?:\/\//i.test(path)) return path;
-  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
-};
-
-/** Match the trailing-slash URLs produced by the Cloudflare static export. */
-export const publicUrl = (path = "/") => {
-  const url = absoluteUrl(path);
-  if (
-    process.env.NEXT_EXPORT === "1" &&
-    !url.endsWith("/") &&
-    !/\.[a-z0-9]+$/i.test(url)
-  ) {
-    return `${url}/`;
-  }
-  return url;
-};
-
-export const localizePath = (locale: SeoLocale, path = "/") => {
-  const clean = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
-  if (locale === "fa") return clean === "/" ? "/fa" : `/fa${clean}`;
-  return clean;
-};
 
 export const languageAlternates = (path = "/") => ({
   en: absoluteUrl(localizePath("en", path)),

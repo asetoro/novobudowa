@@ -138,6 +138,7 @@ export const home: HomeDict = {
       { label: "مشاهدهٔ پروژه‌ها", href: "/fa/projects" },
     ],
     scroll: "اسکرول",
+    cta: { label: "مشاهدهٔ پروژه‌ها", href: "/fa/projects" },
     titleTop: { gradient: "سازه‌های", rest: "ماندگار" },
     titleSecond: "با دقت مهندسی و هنر معماری",
     band: { index: "۰۱", caption: "معماری · سازه · مدیریت" },
@@ -316,7 +317,7 @@ export const home: HomeDict = {
           "خانه‌ای آرام و گرم با نمای مشخص می‌خواستیم؛ نتیجه دقیقاً همین شد و مهندسی پشت آن شفاف بود: نقشه‌های روشن، برآورد واقعی و گزارش نظارت بعد از هر بازدید.",
         author: "آقای محمودی",
         services: "معماری \u00b7 سازه \u00b7 نظارت",
-        image: "/media/ista/site-mahmoudi.webp",
+        image: "/media/ista/site-mahmoudi.jpg",
         project: "ویلای محمودی",
       },
       {

@@ -137,6 +137,7 @@ export const home: HomeDict = {
       { label: "VIEW PROJECTS", href: "/projects" },
     ],
     scroll: "SCROLL",
+    cta: { label: "Explore projects", href: "/projects" },
     titleTop: { gradient: "Distinctive", rest: "spaces" },
     titleSecond: "with precision and architectural art",
     band: { index: "01", caption: "ARCHITECTURE · STRUCTURE · MANAGEMENT" },
@@ -297,7 +298,7 @@ export const home: HomeDict = {
           "We asked for a calm, warm house with a strong facade. The result is exactly that, and the engineering behind it is honest: clear drawings, realistic costs and a supervision report after every site visit.",
         author: "Mr. Mahmoudi",
         services: "Architecture \\ Structure \\ Supervision",
-        image: "/media/ista/site-mahmoudi.webp",
+        image: "/media/ista/site-mahmoudi.jpg",
         project: "Mahmoudi villa",
       },
       {

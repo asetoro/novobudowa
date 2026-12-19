@@ -49,10 +49,13 @@ export default function Header({ locale }: { locale: "en" | "fa" }) {
   const home = locale === "fa" ? "/fa" : "/";
   const pathname = usePathname();
   const other = locale === "fa" ? pathname.replace(/^\/fa/, "") || "/" : `/fa${pathname === "/" ? "" : pathname}`;
+  const isHome = pathname === "/" || pathname === "/fa" || pathname === "/fa/";
 
   return (
     <>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <header
+        className={`site-header ${scrolled ? "is-scrolled" : ""} ${isHome ? "site-header--hero" : ""}`}
+      >
         <Link href={home} className="brand" aria-label="ISTA — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={t.logo} alt="ISTA" width={t.lang === "fa" ? 136 : 138} height={26} className="brand__logo" />

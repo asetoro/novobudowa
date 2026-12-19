@@ -4,6 +4,7 @@ import { rootMetadata } from "@/lib/seo";
 import "../globals.css";
 import "../ista.css";
 import "../motion.css";
+import "../stage-hero.css";
 import IntroLoader from "@/components/IntroLoader";
 import Header from "@/components/ista/Header";
 import Footer from "@/components/ista/Footer";

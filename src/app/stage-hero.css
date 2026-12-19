@@ -1,0 +1,510 @@
+/* ============================================================
+   HOME HERO — scroll-driven sky / building / wordmark reveal
+   Layout mirrors findrealestate.com's opening sequence, mixed
+   with ISTA's copy, bilingual wordmark and dark-section fade.
+   ============================================================ */
+
+.stage-hero {
+  --sh-wm-w: min(64vw, 1000px);
+  --sh-wm-h: calc(var(--sh-wm-w) * 0.54);
+  --sh-ink: #0c1419;
+  position: relative;
+  height: 500svh;
+  margin-top: calc(-1 * var(--header-h));
+  margin-bottom: -100svh;
+  background: var(--dark-bg);
+}
+
+.stage-hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--sh-ink);
+}
+
+.stage-hero__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Sky + building */
+
+.stage-hero__back {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.stage-hero__back img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.stage-hero__house {
+  position: absolute;
+  top: 64svh;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 1708;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.stage-hero__house img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.stage-hero__composite {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-size: var(--sh-wm-w) var(--sh-wm-h);
+  mask-size: var(--sh-wm-w) var(--sh-wm-h);
+  will-change: opacity;
+}
+
+/* ---------- Drifting clouds */
+
+.stage-hero__clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stage-hero__cloud {
+  position: absolute;
+  will-change: transform;
+}
+
+.stage-hero__cloud img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage-hero__cloud--left {
+  top: 25%;
+  left: -21vw;
+  width: 70.25vw;
+  height: 29.8vw;
+}
+
+.stage-hero__cloud--right {
+  top: 20%;
+  right: -21vw;
+  width: 58.5vw;
+  height: 24.8vw;
+}
+
+/* ---------- Outlined wordmark (drawn on scroll) */
+
+.stage-hero__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sh-wm-w);
+  height: var(--sh-wm-h);
+  margin: calc(var(--sh-wm-h) / -2) 0 0 calc(var(--sh-wm-w) / -2);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage-hero__logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stage-hero__logo path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 16px rgba(10, 32, 52, 0.22));
+}
+
+/* ---------- Fog */
+
+.stage-hero__smoke {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 620px;
+  pointer-events: none;
+}
+
+.stage-hero__smoke img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.stage-hero__smoke--top {
+  z-index: 3;
+  will-change: transform;
+}
+
+/* ---------- Copy */
+
+.stage-hero__content {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  align-items: center;
+  height: 100svh;
+  padding: calc(var(--header-h) + 10px) var(--pad-x) clamp(150px, 34vh, 330px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.stage-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.stage-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 680px);
+  margin: 0 0 clamp(14px, 2.4vh, 26px);
+  padding: 8px 16px;
+  border: 1px solid rgba(12, 20, 25, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: rgba(12, 20, 25, 0.78);
+}
+
+.stage-hero__title {
+  margin: 0;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-size: clamp(42px, 7.35vw, 142px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--sh-ink);
+}
+
+.stage-hero__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.stage-hero__word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.stage-hero__sub {
+  max-width: 24em;
+  margin: clamp(14px, 2vh, 22px) 0 0;
+  font-size: clamp(16px, 1.8vw, 31px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: rgba(12, 20, 25, 0.72);
+}
+
+.stage-hero__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(22px, 4vh, 38px);
+}
+
+.stage-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 18px 0 28px;
+  border-radius: 999px;
+  background: var(--sh-ink);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 16px 40px rgba(12, 20, 25, 0.22);
+  transition:
+    transform 0.45s var(--ease),
+    background 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.stage-hero__cta svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  transition: transform 0.45s var(--ease);
+}
+
+.stage-hero__cta:hover {
+  background: #18242c;
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(12, 20, 25, 0.28);
+}
+
+.stage-hero__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Persian typography */
+
+html[lang="fa"] .stage-hero__eyebrow {
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  padding: 7px 18px;
+}
+
+html[lang="fa"] .stage-hero__title {
+  font-family: var(--font-display-fa), "Vazirmatn", serif;
+  font-size: clamp(40px, 6.4vw, 124px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .stage-hero__word {
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+
+html[lang="fa"] .stage-hero__sub {
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+  font-size: clamp(15px, 1.65vw, 28px);
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .stage-hero__cta {
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+  font-size: 14px;
+}
+
+html[dir="rtl"] .stage-hero__cta {
+  padding: 0 28px 0 18px;
+}
+
+html[dir="rtl"] .stage-hero__cta svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .stage-hero__cta:hover svg {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* ---------- Hand-off into the next (theme-coloured) section */
+
+.stage-hero__overlap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 100svh;
+  pointer-events: none;
+}
+
+.stage-hero__smoke--overlap {
+  z-index: 3;
+}
+
+.stage-hero__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(180px, 32vh, 310px);
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--dark-bg) 100%);
+}
+
+/* ---------- Homepage header floats transparently over the sky */
+
+.site-header--hero:not(.is-scrolled) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  color: #0c1419;
+}
+
+.site-header--hero:not(.is-scrolled) .brand__logo {
+  filter: invert(1);
+}
+
+.site-header--hero:not(.is-scrolled) .menu-trigger:hover {
+  color: #0c1419;
+  opacity: 0.6;
+}
+
+.site-header--hero:not(.is-scrolled) .pill-btn {
+  background: #0c1419;
+  border-color: #0c1419;
+  color: #ffffff;
+}
+
+.site-header--hero:not(.is-scrolled) .pill-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0c1419;
+}
+
+.site-header--hero:not(.is-scrolled) .lang-switch {
+  color: rgba(12, 20, 25, 0.6);
+}
+
+.site-header--hero:not(.is-scrolled) .lang-switch .is-active {
+  color: #0c1419;
+}
+
+/* ---------- Small screens */
+
+@media (max-width: 767px) {
+  .stage-hero {
+    --sh-wm-w: 86vw;
+    height: 450svh;
+  }
+
+  .stage-hero__house {
+    top: 60svh;
+  }
+
+  .stage-hero__content {
+    padding-bottom: clamp(110px, 26vh, 190px);
+  }
+
+  .stage-hero__eyebrow {
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  html[lang="fa"] .stage-hero__eyebrow {
+    font-size: 10px;
+    padding: 6px 14px;
+  }
+
+  .stage-hero__title {
+    font-size: clamp(40px, 12.6vw, 62px);
+  }
+
+  html[lang="fa"] .stage-hero__title {
+    font-size: clamp(34px, 10.4vw, 54px);
+  }
+
+  .stage-hero__sub {
+    max-width: 20em;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  html[lang="fa"] .stage-hero__sub {
+    font-size: 14px;
+  }
+
+  .stage-hero__actions {
+    margin-top: 22px;
+  }
+
+  .stage-hero__cta {
+    height: 50px;
+    gap: 12px;
+    padding: 0 14px 0 22px;
+    font-size: 14px;
+  }
+
+  html[dir="rtl"] .stage-hero__cta {
+    padding: 0 22px 0 14px;
+  }
+
+  .stage-hero__cloud--left {
+    top: 38%;
+    left: -90vw;
+    width: 180vw;
+    height: 76.4vw;
+  }
+
+  .stage-hero__cloud--right {
+    top: 42%;
+    right: -70vw;
+    width: 143vw;
+    height: 60.7vw;
+  }
+
+  .stage-hero__smoke {
+    height: 450px;
+  }
+
+  .stage-hero__logo path {
+    stroke-width: 3;
+  }
+}
+
+/* ---------- Reduced motion: a calm static hero */
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-hero {
+    height: auto;
+    margin-bottom: 0;
+  }
+
+  .stage-hero__sticky {
+    position: relative;
+    height: 100svh;
+  }
+
+  .stage-hero__composite,
+  .stage-hero__logo,
+  .stage-hero__smoke--top,
+  .stage-hero__overlap {
+    display: none;
+  }
+
+  .stage-hero__back {
+    transform: none !important;
+  }
+}

@@ -75,6 +75,7 @@ export type HomeDict = {
     label: string;
     links: LinkItem[];
     scroll: string;
+    cta?: LinkItem;
     titleTop: { gradient: string; rest: string };
     titleSecond: string;
     band: { index: string; caption: string };

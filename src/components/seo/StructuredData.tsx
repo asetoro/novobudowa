@@ -1,17 +1,66 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { site as dictionaries } from "@/data/ista";
 import {
   OG_IMAGE,
   SITE_NAME,
   SITE_URL,
-  STATIC_SEO,
   absoluteUrl,
   localizePath,
-} from "@/lib/seo";
+  type SeoLocale as Locale,
+} from "@/lib/site";
 
-type Locale = "en" | "fa";
+const SITE_DESCRIPTION: Record<Locale, string> = {
+  en: "Tehran-based engineering consultancy delivering architecture, structure, MEP, seismic retrofit and construction management — from feasibility to handover.",
+  fa: "شرکت مهندسی مشاور در تهران با خدمات یکپارچهٔ معماری، سازه، تأسیسات، بهسازی لرزه‌ای و مدیریت ساخت؛ از امکان‌سنجی تا تحویل.",
+};
+
+const CONTACT = {
+  email: "info@istamehrazan.ir",
+  phone: "+982122889432",
+};
+
+const CATALOG: Record<Locale, string[]> = {
+  en: [
+    "Architecture",
+    "Structural design",
+    "Mechanical systems",
+    "Electrical systems",
+    "Deep excavation",
+    "Seismic retrofit",
+    "Project management",
+    "BIM & value engineering",
+    "Quantity surveying",
+  ],
+  fa: [
+    "معماری",
+    "طراحی سازه",
+    "تأسیسات مکانیکی",
+    "تأسیسات برقی",
+    "پایدارسازی گود",
+    "بهسازی لرزه‌ای",
+    "مدیریت طرح",
+    "مهندسی ارزش و BIM",
+    "متره و برآورد",
+  ],
+};
+
+const ROUTE_LABELS: Record<string, Record<Locale, string>> = {
+  "/about": { en: "About our practice", fa: "دربارهٔ ما" },
+  "/services": { en: "Engineering services", fa: "خدمات مهندسی" },
+  "/services/index": { en: "Service index", fa: "فهرست خدمات" },
+  "/projects": { en: "Projects", fa: "پروژه‌ها" },
+  "/our-work": { en: "Our work", fa: "نمونه‌کارها" },
+  "/journal": { en: "Journal", fa: "نشریه" },
+  "/credentials": {
+    en: "Credentials, licences and clients",
+    fa: "اعتبارنامه‌ها، مجوزها و کارفرمایان",
+  },
+  "/faq": { en: "Frequently asked questions", fa: "پرسش‌های متداول" },
+  "/tools": { en: "Engineering tools", fa: "ابزارهای مهندسی" },
+  "/contact": { en: "Contact our engineering team", fa: "تماس با تیم مهندسی" },
+  "/privacy": { en: "Privacy and cookie policy", fa: "حریم خصوصی و کوکی‌ها" },
+};
 
 const humanize = (slug: string) =>
   decodeURIComponent(slug)
@@ -19,13 +68,13 @@ const humanize = (slug: string) =>
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 const routeName = (path: string, locale: Locale) => {
-  const seo = STATIC_SEO[path];
-  if (seo) return seo.title[locale];
+  const label = ROUTE_LABELS[path];
+  if (label) return label[locale];
 
   const segments = path.split("/").filter(Boolean);
   const last = segments.at(-1) ?? "";
   const parent = `/${segments.slice(0, -1).join("/")}`;
-  const parentName = STATIC_SEO[parent]?.title[locale];
+  const parentName = ROUTE_LABELS[parent]?.[locale];
 
   if (parent === "/projects") {
     return `${locale === "fa" ? "پروژه" : "Project"}: ${humanize(last)}`;
@@ -46,7 +95,6 @@ export default function StructuredData({ locale }: { locale: Locale }) {
     locale === "fa"
       ? rawPath.replace(/^\/fa(?=\/|$)/, "") || "/"
       : rawPath || "/";
-  const dictionary = dictionaries[locale];
   const homeUrl = absoluteUrl(localizePath(locale, "/"));
   const currentUrl = absoluteUrl(localizePath(locale, cleanPath));
   const siteName = SITE_NAME[locale];
@@ -84,9 +132,9 @@ export default function StructuredData({ locale }: { locale: Locale }) {
         height: 192,
       },
       image: absoluteUrl(OG_IMAGE),
-      description: STATIC_SEO["/"].description[locale],
-      email: dictionary.contact.email,
-      telephone: dictionary.contact.phone1.replace(/\s/g, ""),
+      description: SITE_DESCRIPTION[locale],
+      email: CONTACT.email,
+      telephone: CONTACT.phone,
       foundingDate: "2014",
       address: {
         "@type": "PostalAddress",
@@ -136,12 +184,12 @@ export default function StructuredData({ locale }: { locale: Locale }) {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: locale === "fa" ? "خدمات مهندسی" : "Engineering services",
-        itemListElement: dictionary.serviceNav.map((service) => ({
+        itemListElement: CATALOG[locale].map((name) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: service.label,
-            url: absoluteUrl(service.href),
+            name,
+            url: absoluteUrl(localizePath(locale, "/services")),
             provider: { "@id": `${SITE_URL}/#organization` },
           },
         })),
@@ -152,7 +200,7 @@ export default function StructuredData({ locale }: { locale: Locale }) {
       "@id": `${SITE_URL}/#website`,
       url: homeUrl,
       name: siteName,
-      description: STATIC_SEO["/"].description[locale],
+      description: SITE_DESCRIPTION[locale],
       inLanguage: locale === "fa" ? "fa-IR" : "en-US",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
